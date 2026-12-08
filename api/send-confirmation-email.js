@@ -26,12 +26,12 @@ export default async function handler(req, res) {
 
     const orderId = order.order_id || order.orderId || `TAK-${Math.floor(100000 + Math.random() * 900000)}`;
     const name = order.name || order.customer_name || 'Valued Customer';
-    const amount = order.amount || 899;
+    const amount = order.amount || 999;
     const qty = order.quantity || 1;
     const address = order.address || order.delivery_address || 'Delivery Address Provided';
-    const productTitle = order.product_title || order.title || "Philips 5000 Series XXL 7.2L Connected Airfryer - Black";
+    const productTitle = order.product_title || order.title || "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream";
 
-    let productImage = order.product_image || order.image || 'imagens/airfryer_xxl_1_opt.png';
+    let productImage = order.product_image || order.image || 'imagens/smeg_combo3_cream.jpg';
     if (!productImage.startsWith('http')) {
       productImage = `${baseUrl}/${productImage.replace(/^\//, '')}`;
     }

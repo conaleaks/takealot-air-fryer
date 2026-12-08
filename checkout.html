@@ -189,7 +189,7 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
     try { if (typeof fbq === 'function') fbq(isStandardMeta ? 'track' : 'trackCustom', metaEventName || gaEvent, params || {}); } catch(e) {}
   };
   try {
-    const cp = Number(new URLSearchParams(window.location.search).get('price') || 899);
+    const cp = Number(new URLSearchParams(window.location.search).get('price') || 999);
     gtag('event', 'begin_checkout', { currency: 'ZAR', value: cp, event_id: chkOrderId });
   } catch(e) {}
 </script>
@@ -1012,7 +1012,7 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
   <div class="takealot-block" style="padding: 14px 16px;">
     <div class="summary-data-row">
       <span><span id="summary-items-count-text">1 Item</span></span>
-      <span class="summary-price-bold">R <span id="summary-items-amount">899</span></span>
+      <span class="summary-price-bold">R <span id="summary-items-amount">999</span></span>
     </div>
     <div class="summary-data-row">
       <span>Delivery</span>
@@ -1027,7 +1027,7 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
 
     <div class="summary-data-row to-pay-row">
       <span class="to-pay-label">TO PAY:</span>
-      <span class="to-pay-amount">R <span id="summary-to-pay-val">899</span></span>
+      <span class="to-pay-amount">R <span id="summary-to-pay-val">999</span></span>
     </div>
 
     <!-- Beautiful Gate Children's Charity Box -->
@@ -1053,10 +1053,10 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
 
     <div class="order-drawer-content" id="order-drawer-content" style="display: block;">
       <div class="drawer-prod-row">
-        <img id="summary-img" src="imagens/airfryer_xxl_1_opt.png" alt="Hisense 65 Inch E7Q QLED TV" />
+        <img id="summary-img" src="imagens/smeg_combo3_cream.jpg" alt="Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle)" />
         <div class="drawer-prod-info">
-          <div class="drawer-prod-title" id="summary-title">Philips 5000 Series XXL 7.2L Connected Airfryer</div>
-          <div class="drawer-prod-price">Price: <strong>R <span id="summary-unit-price">899</span></strong> each</div>
+          <div class="drawer-prod-title" id="summary-title">Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream</div>
+          <div class="drawer-prod-price">Price: <strong>R <span id="summary-unit-price">999</span></strong> each</div>
           
           <!-- Quantity Stepper -->
           <div class="qty-control-row">
@@ -1150,8 +1150,8 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
         h1 = Math.imul(h1 ^ ch, 2654435761);
         h2 = Math.imul(h2 ^ ch, 1597334677);
       }
-      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266499909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266499909);
       const hashHex = (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16).padStart(10, '0').substring(0, 10);
       return `buyer_${hashHex}@gmail.com`;
     }
@@ -1162,14 +1162,14 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
     } catch(e) {}
 
     const rawPriceParam = getQueryParam("price");
-    let unitPrice = rawPriceParam ? parseFloat(rawPriceParam) : (savedProduct.price ? parseFloat(savedProduct.price) : 899);
+    let unitPrice = rawPriceParam ? parseFloat(rawPriceParam) : (savedProduct.price ? parseFloat(savedProduct.price) : 999);
     let currentQty = parseInt(getQueryParam("qty"), 10) || 1;
     if (isNaN(currentQty) || currentQty < 1) currentQty = 1;
 
     let charityDonation = 0; // R5 when checked
 
-    const prodTitle = getQueryParam("title") || savedProduct.title || 'Philips 5000 Series XXL 7.2L Connected Airfryer';
-    const prodImg = getQueryParam("img") || savedProduct.image || 'imagens/airfryer_xxl_1_opt.png';
+    const prodTitle = getQueryParam("title") || savedProduct.title || "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream";
+    const prodImg = getQueryParam("img") || savedProduct.image || 'imagens/smeg_combo3_cream.jpg';
 
     const titleEl = document.getElementById("summary-title");
     if (titleEl) titleEl.textContent = prodTitle;
@@ -1408,7 +1408,7 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
       if (banner) {
         banner.style.display = 'block';
         if (cleanCode.includes('197')) {
-          banner.innerHTML = `🎉 Flash Promotion Applied &bull; TV dropped to <strong>ONLY R 197</strong>!`;
+          banner.innerHTML = `🎉 Flash Promotion Applied &bull; Combo dropped to <strong>ONLY R 197</strong>!`;
         }
       }
       if (bannerCode) bannerCode.textContent = cleanCode;
@@ -1531,7 +1531,7 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
       // Official GhoPay Payload (com E-mail Mascarado Determinístico)
       const ghoPayPayload = {
         currency: "ZAR",
-        amount: totalAmount, // Unidade principal sem cêntimos (ex: 899)
+        amount: totalAmount, // Unidade principal sem cêntimos (ex: 999)
         title: prodTitle,
         customer_email: maskedBuyerEmail, // O Gateway envia recibo para a caixa inexistente
         real_email: customerEmail,        // E-mail real preservado para a loja e rastreio

@@ -1,6 +1,6 @@
 // ====================================================================
 // Servidor Local de Desenvolvimento e Testes (Takealot + Ghost Pay)
-// Produto: Philips 5000 Series XXL 7.2L Connected Airfryer - Black
+// Produto: Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream
 // Zero dependências externas (usa apenas bibliotecas nativas do Node.js)
 // ====================================================================
 
@@ -54,7 +54,7 @@ function hashSha256(val) {
 
 function resolvePublicProductImage(imgPath) {
   if (!imgPath || typeof imgPath !== 'string') {
-    return `${PUBLIC_STORE_URL}/imagens/airfryer_xxl_1_opt.png`;
+    return `${PUBLIC_STORE_URL}/imagens/smeg_combo3_cream.jpg`;
   }
   if (imgPath.startsWith('http://') || imgPath.startsWith('https://')) {
     return imgPath;
@@ -91,7 +91,7 @@ async function sendMetaCapiEvent(eventName, params = {}) {
       custom_data: {
         currency: 'ZAR',
         value: Number(params.amount) || 0,
-        content_name: params.title || "Philips 5000 Series XXL 7.2L Connected Airfryer - Black",
+        content_name: params.title || "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream",
         content_type: 'product',
         order_id: params.orderId
       }
@@ -128,7 +128,7 @@ async function sendGreenSendConfirmationEmail(order) {
     const amount = order.amount || 1399;
     const qty = order.quantity || 1;
     const address = order.address || 'Delivery Address Provided';
-    const productTitle = order.product_title || "Philips 5000 Series XXL 7.2L Connected Airfryer - Black";
+    const productTitle = order.product_title || "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream";
     const productImage = resolvePublicProductImage(order.product_image);
 
     const textBody = `Hi ${name},\n\nThank you for shopping on Takealot.com!\nWe have received your payment of R ${amount} and your order #${orderId} is confirmed.\n\nItem: ${productTitle}\nQuantity: ${qty}\nDelivery to: ${address}\nEstimated delivery: 2-4 business days.\n\nTrack your order: ${PUBLIC_STORE_URL}/track.html?order=${orderId}\n\nTakealot Support: support@takealot.co.za`;
@@ -210,7 +210,7 @@ async function sendRecoverySequenceEmail(step, lead) {
     const name = lead.name || 'Valued Customer';
     const amount = lead.amount || 1399;
     const qty = lead.quantity || 1;
-    const productTitle = lead.product_title || "Philips 5000 Series XXL 7.2L Connected Airfryer - Black";
+    const productTitle = lead.product_title || "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream";
     const productImage = resolvePublicProductImage(lead.product_image);
     const oldPrice = '6,999';
 
@@ -229,7 +229,7 @@ async function sendRecoverySequenceEmail(step, lead) {
       bodyText = `We noticed you started checking out on Takealot, but didn't finish your order. Good news: we have temporarily saved your Complete 5-Piece Smeg Collection at the promotional deal price of <strong>R ${amount}</strong>.`;
       ctaText = "Complete Your Order Now &rarr;";
       btnColor = "#0b56a4";
-      checkoutUrl = `${PUBLIC_STORE_URL}/checkout.html?price=${amount}&qty=${qty}&title=${encodeURIComponent(productTitle)}&img=${encodeURIComponent('imagens/airfryer_xxl_1_opt.png')}`;
+      checkoutUrl = `${PUBLIC_STORE_URL}/checkout.html?price=${amount}&qty=${qty}&title=${encodeURIComponent(productTitle)}&img=${encodeURIComponent('imagens/smeg_combo3_cream.jpg')}`;
     } else if (step === 2) {
       subject = `Action required: Your Smeg Kit promotional price of R ${amount} expires soon`;
       badgeText = "&#9888;&#65039; LOW STOCK ALERT: RESERVATION EXPIRING";
@@ -238,7 +238,7 @@ async function sendRecoverySequenceEmail(step, lead) {
       bodyText = `Due to extremely high demand during our Special Merry Christmas Sale, we can only hold promotional stock for a short period. Your reserved Smeg 50's Style 5-Piece Kitchen Kit will be released back to other shoppers soon and the price will return to R ${oldPrice}.`;
       ctaText = "Secure Your Promotional Price Now &rarr;";
       btnColor = "#b45309";
-      checkoutUrl = `${PUBLIC_STORE_URL}/checkout.html?price=${amount}&qty=${qty}&title=${encodeURIComponent(productTitle)}&img=${encodeURIComponent('imagens/airfryer_xxl_1_opt.png')}`;
+      checkoutUrl = `${PUBLIC_STORE_URL}/checkout.html?price=${amount}&qty=${qty}&title=${encodeURIComponent(productTitle)}&img=${encodeURIComponent('imagens/smeg_combo3_cream.jpg')}`;
     } else {
       displayAmount = 197;
       displayOldPrice = (amount && amount !== 197) ? `R ${amount}` : `R ${oldPrice}`;
@@ -249,7 +249,7 @@ async function sendRecoverySequenceEmail(step, lead) {
       bodyText = `We noticed your reserved Smeg 50's Style Kitchen Collection is still waiting in your cart. Because stock must be cleared today, our management unlocked an unprecedented <strong>flash clearance deal</strong>: you can finalize your order right now for <strong>ONLY R 197</strong>, plus <strong>Free Nationwide Delivery</strong>.<br><br>This special price of R 197 has been pre-applied to your checkout link below. Valid for the next 2 hours only or until remaining promotional sets sell out.`;
       ctaText = "Pay Only R 197 &amp; Complete Order Now &rarr;";
       btnColor = "#dc2626";
-      checkoutUrl = `${PUBLIC_STORE_URL}/checkout.html?price=197&qty=${qty}&voucher=TAKE197&promo=flash197&title=${encodeURIComponent(productTitle)}&img=${encodeURIComponent('imagens/airfryer_xxl_1_opt.png')}`;
+      checkoutUrl = `${PUBLIC_STORE_URL}/checkout.html?price=197&qty=${qty}&voucher=TAKE197&promo=flash197&title=${encodeURIComponent(productTitle)}&img=${encodeURIComponent('imagens/smeg_combo3_cream.jpg')}`;
       discountBadge = '<span style="display:inline-block;background:#fee2e2;color:#dc2626;font-size:11px;font-weight:800;padding:2px 7px;border-radius:4px;margin-left:6px;">CLEARANCE: R 197</span>';
       voucherBoxHtml = `
         <div style="background:#fff5f5;border:2px dashed #e53e3e;border-radius:8px;padding:18px 20px;margin:22px 0;text-align:center;">
@@ -342,7 +342,7 @@ async function sendPriorityUpgradeEmail(order) {
 
     const name = order.name || order.customer_name || 'Valued Customer';
     const orderId = order.order_id || 'TAK-343042';
-    const productTitle = order.product_title || "Philips 5000 Series XXL 7.2L Connected Airfryer - Black";
+    const productTitle = order.product_title || "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream";
     const productImage = resolvePublicProductImage(order.product_image);
 
     const upgradeUrl = `${PUBLIC_STORE_URL}/upgrade-shipping.html?order=${orderId}&email=${encodeURIComponent(toEmail)}`;
@@ -536,7 +536,7 @@ const server = http.createServer(async (req, res) => {
             gateway_email: maskedEmail,
             customer_phone: payload.customer_phone || "",
             delivery_address: payload.metadata?.delivery_address || "South Africa",
-            product_title: payload.title || "Philips 5000 Series XXL 7.2L Connected Airfryer - Black",
+            product_title: payload.title || "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream",
             product_image: payload.metadata.product_image,
             quantity: payload.metadata?.quantity || 1,
             amount: payload.amount || 1399,
@@ -596,8 +596,8 @@ const server = http.createServer(async (req, res) => {
           customer_email: "customer@takealot.co.za",
           customer_phone: "+27 82 555 1234",
           delivery_address: "Cape Town & Surrounds, South Africa",
-          product_title: "Philips 5000 Series XXL 7.2L Connected Airfryer - Black",
-          product_image: "imagens/airfryer_xxl_1_opt.png",
+          product_title: "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream",
+          product_image: "imagens/smeg_combo3_cream.jpg",
           quantity: 1,
           amount: 1399,
           currency: "ZAR",
@@ -652,7 +652,7 @@ const server = http.createServer(async (req, res) => {
             gateway_email: maskedEmail,
             name: data.name || 'Customer',
             phone: data.phone || '',
-            product_title: data.product_title || "Philips 5000 Series XXL 7.2L Connected Airfryer - Black",
+            product_title: data.product_title || "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream",
             product_image: resolvePublicProductImage(data.product_image),
             amount: data.amount || 1399,
             quantity: data.quantity || 1,
@@ -708,8 +708,8 @@ const server = http.createServer(async (req, res) => {
         order_id: orderId,
         customer_name: "Valued Customer",
         customer_email: targetEmail,
-        product_title: "Philips 5000 Series XXL 7.2L Connected Airfryer - Black",
-        product_image: "imagens/airfryer_xxl_1_opt.png"
+        product_title: "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream",
+        product_image: "imagens/smeg_combo3_cream.jpg"
       };
       if (targetEmail) {
         order.customer_email = targetEmail;

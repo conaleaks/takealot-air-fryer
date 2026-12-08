@@ -188,7 +188,7 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
     try { if (typeof fbq === 'function') fbq(isStandardMeta ? 'track' : 'trackCustom', metaEventName || gaEvent, params || {}); } catch(e) {}
   };
   try {
-    const cPrice = Number(new URLSearchParams(window.location.search).get('price') || 899);
+    const cPrice = Number(new URLSearchParams(window.location.search).get('price') || 999);
     gtag('event', 'view_cart', { currency: 'ZAR', value: cPrice });
     fbq('trackCustom', 'Cart_View', { currency: 'ZAR', value: cPrice });
   } catch(e) {}
@@ -532,9 +532,9 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
     <div class="supplier-header">Shipped from Takealot Warehouse</div>
 
     <div class="product-row">
-      <img src="imagens/airfryer_xxl_1_opt.png" alt="Philips 5000 Series XXL Connected Airfryer" />
+      <img src="imagens/smeg_combo3_cream.jpg" alt="Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle)" />
       <div class="product-details">
-        <div class="product-title">Philips 5000 Series XXL 7.2L Connected Airfryer</div>
+        <div class="product-title">Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle)</div>
         <div class="price">R <span id="price-value">--</span></div>
         <div class="ships-badge">In Stock · Ready to dispatch</div>
         <div class="notice-box" id="cart-delivery-notice">
@@ -578,7 +578,15 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
       return urlParams.get(name);
     }
 
-    const price = getQueryParam("price") || "899";
+    let savedProduct = {};
+    try { savedProduct = JSON.parse(localStorage.getItem('takealot_selected_product') || '{}'); } catch(e) {}
+    const price = getQueryParam("price") || (savedProduct.price ? String(savedProduct.price) : "999");
+    const prodTitle = getQueryParam("title") || savedProduct.title || "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream";
+    const prodImg = getQueryParam("img") || savedProduct.image || "imagens/smeg_combo3_cream.jpg";
+    const cartImgEl = document.querySelector('.product-row img');
+    const cartTitleEl = document.querySelector('.product-title');
+    if (cartImgEl) cartImgEl.src = prodImg;
+    if (cartTitleEl) cartTitleEl.textContent = prodTitle;
 
     if (price) {
       const formatted = parseInt(price).toLocaleString("en-ZA");
@@ -596,10 +604,10 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
 
     function redirectToCheckout() {
       if (window.trackFunnel) {
-        window.trackFunnel('cart_click_checkout', { currency: 'ZAR', value: Number(price) || 899, transport_type: 'beacon' }, 'Cart_ClickCheckout');
+        window.trackFunnel('cart_click_checkout', { currency: 'ZAR', value: Number(price) || 999, transport_type: 'beacon' }, 'Cart_ClickCheckout');
       }
       setTimeout(() => {
-        window.location.href = (window.appendUtms ? window.appendUtms(`checkout.html?price=${price}`) : `checkout.html?price=${price}`);
+        window.location.href = (window.appendUtms ? window.appendUtms(`checkout.html?price=${price}&title=${encodeURIComponent(prodTitle)}&img=${encodeURIComponent(prodImg)}`) : `checkout.html?price=${price}&title=${encodeURIComponent(prodTitle)}&img=${encodeURIComponent(prodImg)}`);
       }, 100);
     }
   </script>

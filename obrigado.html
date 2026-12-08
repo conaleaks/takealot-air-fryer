@@ -193,7 +193,7 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
       gtag('event', 'purchase', {
         transaction_id: orderId,
         currency: 'ZAR',
-        value: Number(purchasePrice) || 899
+        value: Number(purchasePrice) || 999
       });
     }
   } catch(e) {}
@@ -469,9 +469,9 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
 
       <!-- Item Row -->
       <div class="product-row">
-        <img id="item-img" src="imagens/airfryer_xxl_1_opt.png" alt="Hisense 65 Inch E7Q QLED TV" />
+        <img id="item-img" src="imagens/smeg_combo3_cream.jpg" alt="Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle)" />
         <div class="product-info">
-          <div class="product-title" id="item-title">Philips 5000 Series XXL 7.2L Connected Airfryer</div>
+          <div class="product-title" id="item-title">Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream</div>
           <div style="font-size: 12px; color: #666; margin-bottom: 4px;">Qty: <strong id="item-qty-val" style="color: #222;">1</strong></div>
           <div class="product-price">R <span id="item-price">--</span></div>
         </div>
@@ -490,7 +490,7 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
   <script>
     (function() {
       const params = new URLSearchParams(window.location.search);
-      const price = params.get("price") || "899";
+      const price = params.get("price") || "999";
       const formatted = parseInt(price, 10).toLocaleString("en-ZA");
       const qtyParam = params.get("qty") || "1";
       const orderParam = params.get("order") || "";
@@ -531,7 +531,7 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
         const lastOrder = JSON.parse(localStorage.getItem('takealot_last_order') || '{}');
         const params = new URLSearchParams(window.location.search);
         const orderId = params.get('order') || lastOrder.orderNumber || ('TAK-' + Math.floor(100000 + Math.random() * 900000));
-        const price = params.get('price') || lastOrder.amount || '899';
+        const price = params.get('price') || lastOrder.amount || '999';
         const email = lastOrder.recipientEmail || lastOrder.customerEmail || '';
         
         if (email && email.includes('@')) {
@@ -545,8 +545,8 @@ src="https://www.facebook.com/tr?id=1148570223701664&ev=PageView&noscript=1" />
               amount: price,
               quantity: lastOrder.quantity || 1,
               address: lastOrder.deliveryAddress || 'South Africa',
-              product_title: lastOrder.product || 'Philips 5000 Series XXL 7.2L Connected Airfryer',
-              product_image: lastOrder.image || 'imagens/airfryer_xxl_1_opt.png'
+              product_title: lastOrder.product || "Smeg 50's Style 3-Piece Kitchen Combo (7L Air Fryer + Blender + Electric Kettle) - Classic Cream",
+              product_image: lastOrder.image || 'imagens/smeg_combo3_cream.jpg'
             })
           }).catch(function(e) { console.warn('Email trigger background notice:', e); });
         }
